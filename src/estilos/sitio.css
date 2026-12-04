@@ -272,8 +272,15 @@
 .portada-acciones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  align-items: center;
+  gap: 0.4rem 1rem;
   margin-top: 1.75rem;
+}
+
+.portada-acciones .enlace-con-icono {
+  min-height: 2.75rem;
+  color: #fff3e8;
+  font-weight: 700;
 }
 
 .portada-foto {
@@ -307,18 +314,12 @@
   font-weight: 650;
 }
 
-.portada-foto .boton {
-  min-height: 2.5rem;
-  padding: 0.45rem 0.7rem;
-  border-color: #f2d4c7;
-  background: #261d19;
-  color: #fff8ee;
+.portada-foto figcaption a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: #fff3e8;
   font-size: 0.875rem;
-  cursor: pointer;
-}
-
-.portada-foto .boton:hover {
-  background: #624036;
 }
 
 .seccion {

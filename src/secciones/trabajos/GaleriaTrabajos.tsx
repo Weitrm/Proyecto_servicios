@@ -34,6 +34,7 @@ type Proyecto = {
   titulo: string
   detalle: string
   descripcion: string
+  clave?: string
   fotos: [FotoPublicada, ...Foto[]]
   publicacion?: string
   accion: string
@@ -47,6 +48,7 @@ const proyectos: Proyecto[] = [
     titulo: 'Galpón de 12 × 12 m',
     detalle: 'Minas · Avance de obra',
     descripcion: 'Galpón de 5 metros de altura con cerramientos de chapa y madera y un alero de 4 × 12 metros.',
+    clave: 'En las fotos se ve cómo el alero cubre el acceso al portón. Si necesitás un galpón, medí también el espacio de maniobra exterior.',
     fotos: [
       { src: galpon, alt: 'Acceso y alero del galpón de chapa y madera en Minas', titulo: 'Acceso y alero', ancho: 760, alto: 950, etapa: 'cerramientos' },
       { src: galponLateral, alt: 'Vista lateral del galpón con un portón amplio y alero exterior', titulo: 'Vista lateral', ancho: 760, alto: 950, etapa: 'cerramientos' },
@@ -63,6 +65,7 @@ const proyectos: Proyecto[] = [
     titulo: 'Módulo de 12 × 6 m',
     detalle: 'Módulo de hierro · Obra entregada',
     descripcion: 'Módulo de hierro, madera, chapa y yeso, con techo de isopanel. Destacan el revestimiento oscuro, el deck de madera y las aberturas al frente.',
+    clave: 'Las vistas muestran cómo el ventanal corredizo conecta el interior con el deck. Al planificar tu módulo, pensá qué ambientes querés conectar con el exterior.',
     fotos: [
       { src: modulo, alt: 'Vista en ángulo del módulo y su deck de madera', titulo: 'Vista en ángulo', ancho: 760, alto: 570, etapa: 'terminaciones' },
       { src: moduloFrente, alt: 'Fachada del módulo con una ventana circular y un ventanal corredizo', titulo: 'Fachada y aberturas', ancho: 720, alto: 540, etapa: 'terminaciones' },
@@ -79,6 +82,7 @@ const proyectos: Proyecto[] = [
     titulo: 'Modelo Cabaña de 48 m²',
     detalle: 'Modelo de vivienda',
     descripcion: 'Vivienda con dos contenedores marítimos y una ampliación central. El modelo publicado incluye dos dormitorios, un baño y cocina integrada.',
+    clave: 'Las fotos muestran cómo la cocina y el estar comparten un ambiente. Si usás este modelo como referencia, revisá cuánta superficie querés dedicar a los espacios comunes.',
     fotos: [
       { src: cabana, alt: 'Interior del Modelo Cabaña con piso de madera, puertas y ventanas', titulo: 'Interior de la vivienda', ancho: 760, alto: 950 },
       { src: cabanaCocina, alt: 'Cocina integrada al living-comedor junto a un ventanal', titulo: 'Cocina y living-comedor', ancho: 760, alto: 950 },
@@ -111,6 +115,25 @@ const filtros = [
 
 type Filtro = (typeof filtros)[number]['id']
 
+function TarjetaProyecto({ proyecto, onAbrir }: { proyecto: Proyecto; onAbrir: (id: string) => void }) {
+  const { id, titulo, detalle, fotos: [foto], publicacion } = proyecto
+
+  return (
+    <article className="proyecto" data-ilustrativo={!publicacion}>
+      <button type="button" className="proyecto-enlace" onClick={() => onAbrir(id)} aria-label={'Ver detalle de ' + titulo}>
+        <span className="proyecto-foto">
+          <img src={foto.src} alt={foto.alt} width={foto.ancho} height={foto.alto} loading="lazy" decoding="async" />
+        </span>
+        <span className="proyecto-texto">
+          <span className="proyecto-detalle">{detalle}</span>
+          <span className="proyecto-titulo">{titulo}</span>
+          <span className="proyecto-accion"><Icono nombre="foto" />Ver detalle</span>
+        </span>
+      </button>
+    </article>
+  )
+}
+
 function DetalleProyecto({
   proyecto,
   publicacion,
@@ -121,8 +144,10 @@ function DetalleProyecto({
   onCerrar: () => void
 }) {
   const [indice, setIndice] = useState(0)
-  const foto = proyecto.fotos[indice]
-  const etapasDisponibles = etapas.filter(({ id }) => proyecto.fotos.some((imagen) => imagen.etapa === id))
+  const fotos = proyecto.fotos.filter((foto): foto is FotoPublicada => 'src' in foto)
+  const foto = fotos[indice]
+  const etapasDisponibles = etapas.filter(({ id }) => fotos.some((imagen) => imagen.etapa === id))
+  const fotosDeLaEtapa = fotos.filter((imagen) => imagen.etapa === foto.etapa)
 
   return (
     <>
@@ -131,14 +156,14 @@ function DetalleProyecto({
       </div>
       <div className="detalle-proyecto">
         <div className="detalle-visual">
-          {etapasDisponibles.length > 0 && (
+          {etapasDisponibles.length > 1 && (
             <div className="detalle-etapas" role="group" aria-label="Etapas de la obra">
               {etapasDisponibles.map(({ id, nombre }) => (
                 <button
                   key={id}
                   type="button"
                   aria-pressed={foto.etapa === id}
-                  onClick={() => setIndice(proyecto.fotos.findIndex((imagen) => imagen.etapa === id))}
+                  onClick={() => setIndice(fotos.findIndex((imagen) => imagen.etapa === id))}
                 >
                   {nombre}
                 </button>
@@ -146,40 +171,32 @@ function DetalleProyecto({
             </div>
           )}
           <figure>
-            {'src' in foto ? (
-              <div className="detalle-foto">
-                <img src={foto.src} alt={foto.alt} width={foto.ancho} height={foto.alto} />
-              </div>
-            ) : (
-              <div className="detalle-foto foto-pendiente">
-                <Icono nombre="foto" />
-                <span>Foto pendiente</span>
-              </div>
-            )}
+            <div className="detalle-foto">
+              <img src={foto.src} alt={foto.alt} width={foto.ancho} height={foto.alto} />
+            </div>
             <figcaption aria-live="polite">{foto.titulo}</figcaption>
           </figure>
-          <div className="detalle-miniaturas" role="group" aria-label="Fotos del proyecto">
-            {proyecto.fotos.map((imagen, posicion) => imagen.etapa === foto.etapa && (
-              <button
-                key={imagen.titulo}
-                type="button"
-                aria-pressed={posicion === indice}
-                onClick={() => setIndice(posicion)}
-              >
-                {'src' in imagen ? (
+          {fotosDeLaEtapa.length > 1 && (
+            <div className="detalle-miniaturas" role="group" aria-label="Fotos del proyecto">
+              {fotosDeLaEtapa.map((imagen) => (
+                <button
+                  key={imagen.titulo}
+                  type="button"
+                  aria-pressed={imagen === foto}
+                  onClick={() => setIndice(fotos.indexOf(imagen))}
+                >
                   <img src={imagen.src} alt="" width="72" height="56" />
-                ) : (
-                  <span className="miniatura-pendiente"><Icono nombre="foto" /></span>
-                )}
-                <span className="solo-lectores">{imagen.titulo}{'src' in imagen ? '' : ' · Foto pendiente'}</span>
-              </button>
-            ))}
-          </div>
+                  <span className="solo-lectores">{imagen.titulo}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <div className="detalle-texto">
           <p className="proyecto-detalle">{proyecto.detalle}</p>
           <h3 id="detalle-proyecto-titulo">{proyecto.titulo}</h3>
           <p>{proyecto.descripcion}</p>
+          {proyecto.clave && <p>{proyecto.clave}</p>}
           <div className="detalle-acciones">
             <a
               className="boton boton-primario"
@@ -205,7 +222,8 @@ export default function GaleriaTrabajos({ instagram }: { instagram: string }) {
   const [proyectoId, setProyectoId] = useState(() => new URLSearchParams(window.location.search).get('proyecto'))
   const dialogo = useRef<HTMLDialogElement>(null)
   const proyecto = proyectos.find(({ id }) => id === proyectoId)
-  const visibles = proyectos.filter(({ categoria }) => filtro === 'todos' || categoria === filtro)
+  const visibles = proyectos.filter(({ categoria, publicacion }) => publicacion && (filtro === 'todos' || categoria === filtro))
+  const ideas = proyectos.filter(({ publicacion }) => !publicacion)
 
   useEffect(() => {
     const panel = dialogo.current
@@ -219,7 +237,7 @@ export default function GaleriaTrabajos({ instagram }: { instagram: string }) {
         <div className="trabajos-encabezado" data-entrada>
           <div>
             <h1 className="titulo-pagina" id="titulo-trabajos">Explorá nuestros trabajos</h1>
-            <p>Recorré fotos de obras publicadas y explorá un ejemplo ilustrativo.</p>
+            <p>Recorré fotos de obras y modelos publicados. Cada ficha incluye sus medidas y el enlace a la publicación.</p>
           </div>
           <div className="trabajos-filtros" role="group" aria-label="Filtrar trabajos por tipo">
             {filtros.map(({ id, texto }) => (
@@ -235,20 +253,7 @@ export default function GaleriaTrabajos({ instagram }: { instagram: string }) {
         </p>
 
         <div className="trabajos-lista" key={filtro}>
-          {visibles.map(({ id, titulo, detalle, fotos, publicacion }) => (
-            <article className="proyecto" key={id} data-ilustrativo={!publicacion}>
-              <button type="button" className="proyecto-enlace" onClick={() => setProyectoId(id)} aria-label={'Ver detalle de ' + titulo}>
-                <span className="proyecto-foto">
-                  <img src={fotos[0].src} alt={fotos[0].alt} width={fotos[0].ancho} height={fotos[0].alto} loading="lazy" decoding="async" />
-                </span>
-                <span className="proyecto-texto">
-                  <span className="proyecto-detalle">{detalle}</span>
-                  <span className="proyecto-titulo">{titulo}</span>
-                  <span className="proyecto-accion"><Icono nombre="foto" />Ver detalle</span>
-                </span>
-              </button>
-            </article>
-          ))}
+          {visibles.map((obra) => <TarjetaProyecto key={obra.id} proyecto={obra} onAbrir={setProyectoId} />)}
         </div>
         <aside className="mas-fotos" aria-labelledby="titulo-mas-fotos">
           <h2 id="titulo-mas-fotos">Más fotos de interiores en Instagram</h2>
@@ -258,6 +263,13 @@ export default function GaleriaTrabajos({ instagram }: { instagram: string }) {
             <li><a className="enlace-con-icono" href={instagram + 'p/DgIvY3-hWOj/?img_index=9'}><Icono nombre="instagram" />Baño</a></li>
           </ul>
         </aside>
+
+        <section className="trabajos-ideas" aria-labelledby="titulo-ideas">
+          <h2 id="titulo-ideas">Ideas de diseño</h2>
+          <div className="trabajos-lista">
+            {ideas.map((idea) => <TarjetaProyecto key={idea.id} proyecto={idea} onAbrir={setProyectoId} />)}
+          </div>
+        </section>
       </div>
 
       <dialog

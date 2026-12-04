@@ -29,7 +29,7 @@ const preguntas = [
   },
   {
     titulo: '¿El resultado del cotizador es un precio final?',
-    respuesta: 'La superficie calculada sirve como referencia inicial. El precio de una obra también depende del sistema, las terminaciones, el acceso y de qué tareas se incluyan. El cotizador muestra el importe orientativo cuando se confirma una tarifa para el rubro.',
+    respuesta: 'La superficie calculada sirve como referencia inicial. El precio de una obra también depende del sistema, las terminaciones, el acceso y de qué tareas se incluyan. El cotizador muestra el importe orientativo cuando hay una tarifa disponible para el rubro. Para pedir un presupuesto, guardá el resumen y sumá la localidad, fotos y una lista de las tareas que querés incluir.',
   },
   {
     titulo: '¿Puedo sumar electricidad, sanitaria, aire acondicionado o pintura?',

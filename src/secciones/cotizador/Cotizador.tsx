@@ -6,6 +6,17 @@ import CroquisPlanta from './CroquisPlanta'
 import { moneda, modelosPorServicio, obtenerTarifa } from './tarifas'
 import './Cotizador.css'
 
+const ejemplos: { nombre: string; datos: DatosCotizacion }[] = [
+  {
+    nombre: 'Rectángulo de 60 m²',
+    datos: { servicio: 'galpones', modeloId: '', forma: 'rectangulo', ancho: '10', largo: '6', altura: '3' },
+  },
+  {
+    nombre: 'Planta en L de 68 m²',
+    datos: { servicio: 'galpones', modeloId: '', forma: 'l', ancho: '10', largo: '8', anchoRecorte: '4', largoRecorte: '3', altura: '3' },
+  },
+]
+
 const decimal = new Intl.NumberFormat('es-UY', { maximumFractionDigits: 2 })
 const monedaLocal = new Intl.NumberFormat('es-UY', {
   style: 'currency',
@@ -115,6 +126,18 @@ export default function Cotizador({ datos, onCambiar }: CotizadorProps) {
           <h1 className="titulo-pagina" id="titulo-cotizador">Configurá tu obra</h1>
           <p>Elegí el tipo de obra y la forma de la planta. El cotizador dibuja el croquis, calcula la superficie y muestra el precio cuando hay una tarifa disponible.</p>
 
+          <div className="cotizador-ejemplos" role="group" aria-labelledby="titulo-ejemplos">
+            <p id="titulo-ejemplos">Probá con un ejemplo de galpón</p>
+            {ejemplos.map(({ nombre, datos: ejemplo }) => (
+              <button className="boton boton-secundario" key={nombre} type="button" onClick={() => {
+                onCambiar(ejemplo)
+                tipoDeObra.current?.focus()
+              }}>
+                {nombre}
+              </button>
+            ))}
+          </div>
+
           <fieldset className="cotizador-campos">
             <legend className="solo-lectores">Datos de la construcción</legend>
             <label className="campo" htmlFor="tipo-obra">
@@ -209,7 +232,7 @@ export default function Cotizador({ datos, onCambiar }: CotizadorProps) {
               {importes ? (
                 <>
                   <strong>{importes}</strong>
-                  <span>Estimación sujeta a las condiciones de la obra.</span>
+                  <span>{precioModelo === null ? 'Calculado sobre la superficie y la tarifa por m².' : 'Importe orientativo del modelo seleccionado.'}</span>
                 </>
               ) : <span>{mensajePrecio}</span>}
             </div>
@@ -217,6 +240,7 @@ export default function Cotizador({ datos, onCambiar }: CotizadorProps) {
 
           {resumen && (
             <div className="cotizador-copiar">
+              <p>Guardá las medidas para pedir un presupuesto. Consultá si incluye la base, el traslado, las instalaciones y las terminaciones.</p>
               <button className="boton boton-secundario" type="button" onClick={async () => {
                 try {
                   await navigator.clipboard.writeText(resumen)
@@ -225,7 +249,7 @@ export default function Cotizador({ datos, onCambiar }: CotizadorProps) {
                   setCopia({ texto: resumen, exitosa: false })
                 }
               }}>
-                Copiar resumen
+                Copiar medidas y estimación
               </button>
               {copia?.texto === resumen && (copia.exitosa ? <p role="status">Resumen copiado.</p> : (
                 <>

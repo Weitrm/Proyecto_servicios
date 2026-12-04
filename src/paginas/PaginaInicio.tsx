@@ -4,9 +4,9 @@ import portada from '../assets/obras/modulo-fachada.jpg'
 import portadaMovil from '../assets/obras/modulo-fachada-movil.jpg'
 
 const pasos = [
-  { titulo: 'Definí qué necesitás', texto: 'Pensá cómo vas a usar el espacio y conocé los sistemas de construcción disponibles.', pagina: 'servicios', icono: 'herramientas', enlace: 'Comparar servicios' },
-  { titulo: 'Mirá ejemplos reales', texto: 'Recorré fotos de galpones, módulos y viviendas. Podés usar sus medidas como punto de partida.', pagina: 'trabajos', icono: 'foto', enlace: 'Explorar trabajos' },
-  { titulo: 'Prepará las medidas', texto: 'Calculá los metros cuadrados y revisá qué datos conviene reunir antes de pedir un presupuesto.', pagina: 'cotizador', icono: 'regla', enlace: 'Abrir el cotizador' },
+  { titulo: 'Ubicá la obra', texto: 'Anotá la localidad y sacá fotos del terreno y del acceso desde la calle. Con esos datos se puede consultar la cobertura y evaluar cómo entrarían los materiales o un módulo.', icono: 'foto' },
+  { titulo: 'Definí el uso y las medidas', texto: 'Pensá cómo vas a usar el espacio y medí el ancho y el largo aproximados. Para un galpón, incluí la altura y qué tiene que pasar por el portón.', icono: 'regla' },
+  { titulo: 'Separá lo que querés incluir', texto: 'Armá una lista de lo imprescindible, como la base, las instalaciones o las terminaciones. Pedí que el presupuesto detalle qué tareas y materiales abarca.', icono: 'herramientas' },
 ] as const
 
 export default function PaginaInicio() {
@@ -19,7 +19,7 @@ export default function PaginaInicio() {
             <p>Casas con contenedores, steel framing y construcción general, con servicios para completar tu obra.</p>
             <div className="portada-acciones">
               <a className="boton boton-primario" href={rutaPagina('trabajos')}><Icono nombre="foto" />Explorar trabajos</a>
-              <a className="boton boton-secundario" href={rutaPagina('cotizador')}><Icono nombre="regla" />Calcular superficie</a>
+              <a className="enlace-con-icono" href={rutaPagina('cotizador')}><Icono nombre="regla" />Calcular superficie</a>
             </div>
           </div>
           <figure className="portada-foto">
@@ -34,7 +34,7 @@ export default function PaginaInicio() {
             />
             <figcaption>
               <span>Módulo de hierro</span>
-              <a className="boton" href={rutaPagina('trabajos') + '?proyecto=modulo-hierro'}>Ver este trabajo</a>
+              <a href={rutaPagina('trabajos') + '?proyecto=modulo-hierro'}>Ver este trabajo</a>
             </figcaption>
           </figure>
         </div>
@@ -42,14 +42,13 @@ export default function PaginaInicio() {
 
       <section className="seccion" aria-labelledby="titulo-pasos">
         <div className="contenedor">
-          <h2 id="titulo-pasos">¿Por dónde empezar?</h2>
+          <h2 id="titulo-pasos">Qué preparar antes de pedir presupuesto</h2>
           <div className="pasos" data-entrada>
-            {pasos.map(({ titulo, texto, pagina, enlace, icono }) => (
-              <article className="paso" key={pagina}>
+            {pasos.map(({ titulo, texto, icono }) => (
+              <article className="paso" key={titulo}>
                 <span className="icono-recuadro"><Icono nombre={icono} /></span>
                 <h3>{titulo}</h3>
                 <p>{texto}</p>
-                <a href={rutaPagina(pagina)}>{enlace}</a>
               </article>
             ))}
           </div>

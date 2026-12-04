@@ -312,46 +312,15 @@ body:has(.proyecto-dialogo[open]) {
   height: 1rem;
 }
 
-.foto-pendiente,
-.miniatura-pendiente {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.45rem;
-  background:
-    repeating-linear-gradient(135deg, transparent 0 12px, #d4ded74e 12px 13px),
-    #edf2ed;
-  color: #36554c;
-}
-
-.foto-pendiente {
-  border: 2px dashed #89a497;
-  font-weight: 700;
-}
-
-.foto-pendiente .icono {
-  width: 2rem;
-  height: 2rem;
-}
-
-.miniatura-pendiente {
-  width: 72px;
-  height: 56px;
-  border: 1px dashed #89a497;
-  border-radius: 0.2rem;
-}
-
-.miniatura-pendiente .icono {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
 @media (max-width: 26rem) {
-  .detalle-miniaturas img,
-  .miniatura-pendiente {
+  .detalle-miniaturas img {
     width: 55px;
     height: 46px;
   }
+}
+
+.trabajos-ideas {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
 .detalle-etapas {

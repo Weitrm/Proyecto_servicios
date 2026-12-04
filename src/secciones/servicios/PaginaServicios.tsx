@@ -118,12 +118,15 @@ export default function PaginaServicios() {
                 tabIndex={0}
                 hidden={activo !== id}
               >
-                <figure className="servicio-imagen" data-servicio={id}>
-                  <img src={ficha.foto} alt={ficha.alt} loading={id === 'galpones' ? 'eager' : 'lazy'} />
-                  <figcaption>{ficha.pie}</figcaption>
-                </figure>
                 <div className="servicio-contenido">
                   <h3>{nombre}</h3>
+                  <div className="servicio-acciones">
+                    <a className="boton boton-primario" href={enlaceCotizador({ servicio: id })}>Probar en el cotizador</a>
+                    <a className="enlace-con-icono" href={rutaPagina('trabajos') + '?proyecto=' + ficha.proyecto}>
+                      <Icono nombre="foto" />
+                      {id === 'steel-framing' ? 'Ver ejemplo ilustrativo' : 'Ver proyecto'}
+                    </a>
+                  </div>
                   <p>{descripcion}</p>
                   <div className="servicio-clave">
                     <Icono nombre="regla" />
@@ -133,13 +136,11 @@ export default function PaginaServicios() {
                     </div>
                   </div>
                   <p className="servicio-datos"><strong>Qué tener a mano</strong><br />{datos}</p>
-                  <div className="servicio-acciones">
-                    <a className="boton boton-primario" href={enlaceCotizador({ servicio: id })}>Probar en el cotizador</a>
-                    <a className="boton boton-secundario" href={rutaPagina('trabajos') + '?proyecto=' + ficha.proyecto}>
-                      {id === 'steel-framing' ? 'Ver ejemplo ilustrativo' : 'Ver proyecto'}
-                    </a>
-                  </div>
                 </div>
+                <figure className="servicio-imagen" data-servicio={id}>
+                  <img src={ficha.foto} alt={ficha.alt} loading={id === 'galpones' ? 'eager' : 'lazy'} />
+                  <figcaption>{ficha.pie}</figcaption>
+                </figure>
               </div>
             )
           })}

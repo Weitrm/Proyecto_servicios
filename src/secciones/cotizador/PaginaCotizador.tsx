@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { enlaceCotizador, rutaPagina } from '../../app/navegacion'
+import { rutaPagina } from '../../app/navegacion'
 import { tiposCotizacion } from '../servicios/datos'
 import Cotizador from './Cotizador'
 import { leerMedida, type DatosCotizacion } from './cotizacion'
@@ -41,12 +41,10 @@ export default function PaginaCotizador() {
             <article className="paso">
               <h3>Una planta rectangular</h3>
               <p>Medí el ancho y el largo en metros. Una planta de 10 × 6 m tiene 60 m².</p>
-              <a href={enlaceCotizador({ servicio: 'galpones', ancho: '10', largo: '6', altura: '3' })}>Probar el ejemplo de 60 m²</a>
             </article>
             <article className="paso">
               <h3>Una planta en L</h3>
               <p>Medí los lados exteriores y los dos lados del recorte. En una planta de 10 × 8 m con un recorte de 4 × 3 m quedan 68 m².</p>
-              <a href={enlaceCotizador({ servicio: 'galpones', forma: 'l', ancho: '10', largo: '8', anchoRecorte: '4', largoRecorte: '3', altura: '3' })}>Probar la planta en L de 68 m²</a>
             </article>
             <article className="paso">
               <h3>Un alero o una ampliación</h3>

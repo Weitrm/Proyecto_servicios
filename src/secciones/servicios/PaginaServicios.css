@@ -56,7 +56,7 @@
 
 .servicio-vista:not([hidden]) {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   overflow: hidden;
   margin-top: 1rem;
   border: 1px solid #d5cbbd;
@@ -131,7 +131,8 @@
 .servicio-acciones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.45rem 1rem;
 }
 
 .servicios-complementarios {

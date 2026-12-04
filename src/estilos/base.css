@@ -1,0 +1,83 @@
+:root {
+  scroll-padding-top: 5rem;
+  scrollbar-gutter: stable;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #222421;
+  background: #f8f6f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --papel: #f8f6f1;
+  --tinta: #222421;
+  --texto-secundario: #565750;
+  --borde: #dad6cb;
+  --acento: #9d3228;
+  --acento-oscuro: #78241d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+#contenido {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+}
+
+p {
+  line-height: 1.6;
+}
+
+a {
+  color: var(--acento);
+  text-underline-offset: 0.2em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #285d68;
+  outline-offset: 4px;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

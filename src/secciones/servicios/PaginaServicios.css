@@ -1,0 +1,207 @@
+.servicios-portada {
+  padding-block: clamp(2.6rem, 7vw, 5.2rem);
+  background: radial-gradient(ellipse at 90% 100%, #784c3f, transparent 62%), #1d3932;
+  color: #fff8ed;
+}
+
+.servicios-portada p {
+  max-width: 55ch;
+  margin-top: 1rem;
+  color: #f2e5d9;
+  font-size: clamp(1rem, 2.3vw, 1.2rem);
+}
+
+.servicios-explorador {
+  background: #f5f1e9;
+}
+
+.servicios-opciones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 1.35rem;
+}
+
+.servicio-opcion {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #d3c7b7;
+  border-radius: 0.5rem;
+  background: #fffefa;
+  color: #344a3f;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.servicio-opcion .icono {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.servicio-opcion:hover {
+  border-color: #5b8a73;
+  background: #e8f2e9;
+}
+
+.servicio-opcion[aria-selected="true"] {
+  border-color: #264d40;
+  background: #264d40;
+  color: #fff8ed;
+}
+
+.servicio-vista:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  overflow: hidden;
+  margin-top: 1rem;
+  border: 1px solid #d5cbbd;
+  border-radius: 0.75rem;
+  background: #fffefa;
+}
+
+.servicio-imagen {
+  position: relative;
+  min-height: clamp(17rem, 34vw, 29rem);
+  overflow: hidden;
+  background: #e7e2d5;
+}
+
+.servicio-imagen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.servicio-imagen[data-servicio="galpones"] img {
+  object-position: center 47%;
+}
+
+.servicio-imagen figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2rem 1.15rem 0.85rem;
+  background: linear-gradient(transparent, #172320ed);
+  color: #fffefa;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.servicio-contenido {
+  display: grid;
+  align-content: center;
+  gap: 0.9rem;
+  padding: clamp(1.2rem, 4vw, 2.5rem);
+}
+
+.servicio-contenido h3 {
+  font-size: clamp(1.65rem, 3vw, 2.7rem);
+  letter-spacing: -0.045em;
+}
+
+.servicio-contenido p {
+  color: var(--texto-secundario);
+}
+
+.servicio-clave {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.9rem;
+  border-left: 3px solid #598b73;
+  border-radius: 0.35rem;
+  background: #ebf4ed;
+  color: #244e3e;
+}
+
+.servicio-clave h4 {
+  margin: 0 0 0.18rem;
+}
+
+.servicio-datos strong {
+  color: var(--tinta);
+}
+
+.servicio-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.servicios-complementarios {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1.2rem clamp(1.3rem, 4vw, 3rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding: clamp(1.2rem, 4vw, 2.1rem);
+  border: 1px solid #d7cab8;
+  border-radius: 0.7rem;
+  background: #f2e1d5;
+}
+
+.servicios-complementarios p {
+  margin-top: 0.65rem;
+  color: var(--texto-secundario);
+}
+
+.complementarios-acordeon {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.complementarios-acordeon details {
+  border: 1px solid #dac8b9;
+  border-radius: 0.4rem;
+  background: #fff9f3;
+}
+
+.complementarios-acordeon summary {
+  padding: 0.75rem 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.complementarios-acordeon details[open] {
+  border-color: #aa6d5b;
+}
+
+.complementarios-acordeon p {
+  margin: 0;
+  padding: 0 0.85rem 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .servicio-vista:not([hidden]) {
+    animation: aparecer 320ms ease-out both;
+  }
+
+  .servicio-vista:not([hidden]) img {
+    animation: encuadrar-portada 500ms ease-out both;
+  }
+
+  .servicio-opcion {
+    transition: background-color 180ms, border-color 180ms;
+  }
+}
+
+@media (max-width: 45rem) {
+  .servicios-opciones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .servicio-vista:not([hidden]),
+  .servicios-complementarios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .servicio-imagen {
+    min-height: 14rem;
+    aspect-ratio: 16 / 10;
+  }
+}
